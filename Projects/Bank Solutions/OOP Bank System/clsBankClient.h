@@ -9,8 +9,6 @@ using namespace std;
 
 static string ClientsFile = "Clients.txt";
 
-
-
 class clsBankClient: public clsPerson
 {
 private:
@@ -20,7 +18,6 @@ private:
 	string _AccountNumber;
 	string _PinCode;
 	float _AccountBalance;
-
 
 	static clsBankClient _ConvertLineToClientObject(string Line, string Separator = "#//#") {
 	
@@ -81,7 +78,6 @@ private:
 		}
 	}
 	void _AddDataLineToFile(string stDataLine)
-
 	{
 		fstream MyFile;
 		MyFile.open(ClientsFile, ios::out | ios::app);
@@ -108,7 +104,6 @@ private:
 
 
 public:
-
 	clsBankClient(enMode Mode, string FirstName, string LastName, string Email, string Phone, string AccountNumber, string PinCode, float AccountBalance) : clsPerson(FirstName, LastName, Email, Phone){
 
 		_Mode = Mode;
@@ -147,7 +142,6 @@ public:
 	__declspec(property(get = GetAccountBalance, put = SetAccountBalance)) float AccountBalance;
 
 
-
 	bool IsEmpty() {
 
 		return (_Mode == enMode::EmptyMode);
@@ -170,7 +164,6 @@ public:
 		cout << "\n-------------------------";
 	}
 
-	//The Extensions
 	static clsBankClient Find(string AccountNumber) {
 
 		fstream MyFile;
@@ -214,7 +207,6 @@ public:
 		return _GetEmptyClientObject();
 	}
 
-
 	enSaveResults Save() {
 
 		switch (_Mode) {
@@ -233,6 +225,5 @@ public:
 		clsBankClient Client = clsBankClient::Find(AccountNumber);
 		return (!Client.IsEmpty());
 	}
-
 
 };
